@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.bak*
+houdini/hda/backup/
+# local state written by the add-on
+config/bridge_profiles.json
+config/bridge_active_profile.txt
+config/exchange_*.txt

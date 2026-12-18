@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shelfDocument>
+  <toolshelf name="bhp" label="BHP Bridge">
+    <memberTool name="bhp_import_fbx"/>
+    <memberTool name="bhp_reload_fbx"/>
+    <memberTool name="bhp_import_abc"/>
+    <memberTool name="bhp_reload_abc"/>
+    <memberTool name="bhp_import_usd"/>
+    <memberTool name="bhp_reload_usd"/>
+    <memberTool name="bhp_import_obj"/>
+    <memberTool name="bhp_reload_obj"/>
+    <memberTool name="bhp_export_fbx"/>
+    <memberTool name="bhp_export_abc"/>
+    <memberTool name="bhp_export_usd"/>
+    <memberTool name="bhp_export_obj"/>
+  </toolshelf>
+
+  <!-- Shared bootstrap macro — resolves BHP_REPO and adds python/ to sys.path -->
+
+  <tool name="bhp_import_fbx" label="Import FBX" icon="$BHP_REPO/icons/icon_export.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try:
+        node = bhp_export.import_exchange_fbx()
+        hou.ui.displayMessage(f"Imported FBX into {node.path()}", title="BHP Import")
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_reload_fbx" label="Reload FBX" icon="$BHP_REPO/icons/icon_reload.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try: bhp_export.reload_exchange_fbx()
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_import_abc" label="Import ABC" icon="$BHP_REPO/icons/icon_export.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try:
+        node = bhp_export.import_exchange_abc()
+        hou.ui.displayMessage(f"Imported ABC into {node.path()}", title="BHP Import")
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_reload_abc" label="Reload ABC" icon="$BHP_REPO/icons/icon_reload.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try: bhp_export.reload_exchange_abc()
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_import_usd" label="Import USD" icon="$BHP_REPO/icons/icon_export.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try:
+        node = bhp_export.import_exchange_usd()
+        hou.ui.displayMessage(f"Imported USD into {node.path()}", title="BHP Import")
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_reload_usd" label="Reload USD" icon="$BHP_REPO/icons/icon_reload.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try: bhp_export.reload_exchange_usd()
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_import_obj" label="Import OBJ" icon="$BHP_REPO/icons/icon_export.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try:
+        node = bhp_export.import_exchange_obj()
+        hou.ui.displayMessage(f"Imported OBJ into {node.path()}", title="BHP Import")
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_reload_obj" label="Reload OBJ" icon="$BHP_REPO/icons/icon_reload.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try: bhp_export.reload_exchange_obj()
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_export_fbx" label="Export FBX" icon="$BHP_REPO/icons/icon_import.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try:
+        out = bhp_export.export_fbx()
+        hou.ui.displayMessage(f"Exported FBX:\n{out}", title="BHP Export")
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_export_abc" label="Export ABC" icon="$BHP_REPO/icons/icon_import.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try:
+        out = bhp_export.export_abc()
+        hou.ui.displayMessage(f"Exported ABC:\n{out}", title="BHP Export")
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_export_usd" label="Export USD" icon="$BHP_REPO/icons/icon_import.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try:
+        out = bhp_export.export_usd()
+        hou.ui.displayMessage(f"Exported USD:\n{out}", title="BHP Export")
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+  <tool name="bhp_export_obj" label="Export OBJ" icon="$BHP_REPO/icons/icon_import.svg">
+    <script scriptType="python"><![CDATA[
+import hou, os, sys
+_r = (hou.getenv("BHP_REPO") or os.environ.get("BHP_REPO") or "").strip()
+if not _r: hou.ui.displayMessage("BHP_REPO not set.", title="BHP", severity=hou.severityType.Error)
+else:
+    _p = _r + "/houdini/python"
+    if _p not in sys.path: sys.path.insert(0, _p)
+    import importlib, bhp_paths, bhp_export
+    importlib.reload(bhp_paths)
+    importlib.reload(bhp_export)
+    try:
+        out = bhp_export.export_obj()
+        hou.ui.displayMessage(f"Exported OBJ:\n{out}", title="BHP Export")
+    except Exception as _e: hou.ui.displayMessage(str(_e), title="BHP Error", severity=hou.severityType.Error)
+]]></script>
+  </tool>
+
+</shelfDocument>

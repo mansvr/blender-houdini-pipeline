@@ -1,0 +1,17 @@
+{
+  "active_profile": "default",
+  "profiles": {
+    "default": {
+      "fbx": "",
+      "usd": "",
+      "abc": "",
+      "obj": ""
+    },
+    "project_example": {
+      "fbx": "D:/projects/my_project/exchange/model.fbx",
+      "usd": "D:/projects/my_project/exchange/model.usd",
+      "abc": "D:/projects/my_project/exchange/model.abc",
+      "obj": "D:/projects/my_project/exchange/model.obj"
+    }
+  }
+}
